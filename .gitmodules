@@ -1,0 +1,3 @@
+[submodule "k8s-demo"]
+	path = k8s-demo
+	url = https://github.com/muhammad-shameel-ks/k8s-demo
