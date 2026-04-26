@@ -69,11 +69,33 @@ kubectl get pods
 - **K8s Demo App**: `http://<LoadBalancer-IP>:3000`
 
 ## CI/CD
-The `k8s-demo` application is automatically deployed using GitHub Actions. The workflow:
-1. Connects to your home network via **Tailscale**.
-2. Deploys the latest manifests to your cluster.
+The `k8s-demo` application is automatically deployed using GitHub Actions via a secure Tailscale tunnel.
 
-**Workflow Path**: `.github/workflows/deploy.yml`
+```mermaid
+graph LR
+    subgraph GitHub_Cloud [GitHub Cloud]
+        A[Push to Main] --> B[GitHub Actions]
+    end
+
+    subgraph Security_Layer [Zero Trust Network]
+        B -- 🔑 Tailscale Key --> C((Tailscale Mesh))
+    end
+
+    subgraph Home_Lab [Private Home Lab]
+        C --> D[VAIO Server]
+        D --> E[K8s Cluster]
+    end
+
+    style B fill:#24292e,color:#fff
+    style C fill:#ff5233,color:#fff
+    style D fill:#007acc,color:#fff
+```
+
+The workflow:
+1. Connects to your home network via **Tailscale**.
+2. Deploys the latest manifests to your cluster on the **VAIO** server.
+
+**Workflow Path**: `k8s-demo/.github/workflows/deploy.yml`
 
 ## License
 MIT
