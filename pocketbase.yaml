@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pocketbase
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pocketbase
+  template:
+    metadata:
+      labels:
+        app: pocketbase
+    spec:
+      containers:
+      - name: pocketbase
+        image: ghcr.io/muchobien/pocketbase:latest
+        ports:
+        - containerPort: 8090
+        volumeMounts:
+        - name: pb-data
+          mountPath: /pb/pb_data
+      volumes:
+      - name: pb-data
+        persistentVolumeClaim:
+          claimName: pocketbase-pvc
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pocketbase-pvc
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pocketbase
+spec:
+  selector:
+    app: pocketbase
+  ports:
+  - port: 8090
+    targetPort: 8090
+  type: NodePort
