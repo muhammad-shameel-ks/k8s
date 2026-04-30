@@ -15,6 +15,7 @@ A network-wide ad and tracker blocker.
 An open-source backend for SaaS and mobile apps in one file.
 - **Image**: `ghcr.io/muchobien/pocketbase:latest`
 - **API Port**: `8090` (TCP)
+- **Ingress**: `pb.barchy.online`
 - **Storage**: `1Gi` PVC for database and uploaded files.
 
 ### 🚀 K8s Demo App
@@ -28,7 +29,7 @@ A demonstration Vite application deployed via CI/CD.
 The services are deployed as standard `Deployments` with persistent storage provided via `PersistentVolumeClaims`. 
 
 - **Pi-hole** uses a `LoadBalancer` service type to ensure high-performance DNS resolution and easy access to the web interface.
-- **PocketBase** is exposed via `NodePort`, making it suitable for internal network access or integration with an Ingress controller.
+- **PocketBase** is exposed via an **Ingress** controller at `pb.barchy.online`.
 
 ## Prerequisites
 
@@ -48,6 +49,7 @@ kubectl apply -f pihole.yaml
 ### Deploy PocketBase
 ```bash
 kubectl apply -f pocketbase.yaml
+kubectl apply -f pocketbase-ingress.yaml
 ```
 
 ### Deploy K8s Demo
@@ -65,7 +67,7 @@ kubectl get pods
 
 ### Access Services
 - **Pi-hole Web**: `http://<LoadBalancer-IP>:8080/admin`
-- **PocketBase Admin**: `http://<Node-IP>:8090/_/`
+- **PocketBase Admin**: `https://pb.barchy.online/_/`
 - **K8s Demo App**: `http://<LoadBalancer-IP>:3000`
 
 ## CI/CD
