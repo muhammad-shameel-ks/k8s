@@ -1,3 +1,30 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pocketbase-pv
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
+  hostPath:
+    path: /home/mallubeast/pocketbase_data
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pocketbase-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: manual
+  volumeName: pocketbase-pv
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -19,22 +46,11 @@ spec:
         - containerPort: 8090
         volumeMounts:
         - name: pb-data
-          mountPath: /pb/pb_data
+          mountPath: /pb_data
       volumes:
       - name: pb-data
         persistentVolumeClaim:
           claimName: pocketbase-pvc
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: pocketbase-pvc
-spec:
-  accessModes:
-  - ReadWriteOnce
-  resources:
-    requests:
-      storage: 1Gi
 ---
 apiVersion: v1
 kind: Service
